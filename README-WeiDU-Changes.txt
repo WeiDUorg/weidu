@@ -1,6 +1,4 @@
 Version 252:
-  * *_BASH_FOR processes matching files in case-insensitive ASCIIbetical
-    order by full file path.
 
 Version 251:
   * CREATE called within CREATE works as expected.
