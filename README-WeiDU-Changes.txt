@@ -1,3 +1,7 @@
+Version 252:
+  * READ_2DA_ENTRIES_NOW sets variables for the maximum and per-row
+    column counts.
+
 Version 251:
   * CREATE called within CREATE works as expected.
   * CREATE sets SOURCE_* and DEST_* variables.

@@ -905,9 +905,15 @@ let rec process_patch2_real process_action tp our_lang patch_filename game buff 
         let str = Var.get_string str in
         let i = ref 0 in
         let j = ref 0 in (* line and column counters *)
+        let total_columns = ref 0 in
         List.iter (fun this_line ->
           let this_line = Str.split many_whitespace_regexp this_line in
-          if (List.length this_line) >= req_col then begin
+          let columns = List.length this_line in
+          if columns >= req_col then begin
+            let row_columns_name =
+              Printf.sprintf "%s_columns_row_%d" str !i in
+            Var.set_int32 row_columns_name (Int32.of_int columns) ;
+            total_columns := max !total_columns columns ;
             j := 0 ;
             List.iter ( fun item ->
               let name = Printf.sprintf "%s_%d_%d" str !i !j in
@@ -917,6 +923,8 @@ let rec process_patch2_real process_action tp our_lang patch_filename game buff 
           end) lines;
         let name = Printf.sprintf "%s" str in
         Var.set_int32 name (Int32.of_int !i) ;
+        let total_columns_name = Printf.sprintf "%s_total_columns" str in
+        Var.set_int32 total_columns_name (Int32.of_int !total_columns) ;
         buff
 
     | TP_Read2DAFormer(str, row, col, var) ->
