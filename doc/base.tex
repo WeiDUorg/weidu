@@ -5048,8 +5048,15 @@ or & \DEFINE{READ_2DA_ENTRY} \ttref{value} \ttref{value} \ttref{value}
   value, is the required column count. Rows with fewer columns are
   disregarded. The parameter string is also used to set a variable
   named after string that is set to the number of rows in the 2DA
-  table with the required number of columns. Retrieve values from the
-  constructed array with \ttref{READ_2DA_ENTRY_FORMER}. If you use
+  table with the required number of columns. The variable
+  \verb+<string>_total_columns+ is set to the maximum number of
+  whitespace-separated entries in an accepted row, and
+  \verb+<string>_columns_row_<n>+ is set to the number of entries in
+  the accepted row \verb+n+. The row index is zero-based and matches
+  \ttref{READ_2DA_ENTRY_FORMER}; counts include the row label when
+  present. If no rows are accepted, \verb+<string>_total_columns+ is
+  zero. Retrieve values from the constructed array with
+  \ttref{READ_2DA_ENTRY_FORMER}. If you use
   \ttref{READ_2DA_ENTRIES_NOW} together with
   \ttref{SET_2DA_ENTRY_LATER} you must use different string variables
   for the two. See the \t{READ_2DA_ENTRIES_NOW} tutorial. \\
@@ -7680,12 +7687,19 @@ are derived from the string, \verb+~_#_#_#read_kitlist~+ in this
 case. Additionally, a variable \verb+%_#_#_#read_kitlist%+ is defined,
 with a value equalling the number of rows that have at least 9
 columns. In other words, using \t{READ_2DA_ENTRIES_NOW} additionally
-gives you the equivalent of \ttref{COUNT_2DA_ROWS}. It is not
-necessarily safe to make use of the same string in consecutive uses of
-\t{READ_2DA_ENTRIES_NOW}. If you have used the same string when
-reading from another 2DA table and you attempt to retrieve a value
-from a column greater than the required column count, the result is
-undefined. It is specifically not safe to use the same string you use
+gives you the equivalent of \ttref{COUNT_2DA_ROWS}. Two additional
+variables are defined: \verb+%_#_#_#read_kitlist_total_columns%+ is
+the maximum number of whitespace-separated entries in an accepted
+row, and \verb+%_#_#_#read_kitlist_columns_row_0%+ is the number of
+entries in the first accepted row. Row indices are zero-based and
+match \ttref{READ_2DA_ENTRY_FORMER}; counts include the row label when
+present. If no rows are accepted, the total-column variable is zero.
+It is not necessarily safe to make use of the same string in
+consecutive uses of \t{READ_2DA_ENTRIES_NOW}. If you have used the
+same string when reading from another 2DA table and you attempt to
+retrieve a value from a column greater than the required column
+count, the result is undefined. It is specifically not safe to use
+the same string you use
 for \t{READ_2DA_ENTRIES_NOW} as you are using for
 \ttref{SET_2DA_ENTRY_LATER}. In this example, the string follows the
 same structure as in the \t{SET_2DA_ENTRY_LATER} and

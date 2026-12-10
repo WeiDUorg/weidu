@@ -55,6 +55,13 @@ DEFINE_PATCH_FUNCTION test_read_2da_entries_now BEGIN
   LPF test_read_2da_entries_now#basic
     INT_VAR row = 2 col = 4 rcols = 5 STR_VAR expected = "C4"
   END
+  READ_2DA_ENTRIES_NOW empty_table 6
+  PATCH_IF empty_table != 0 BEGIN
+    PATCH_FAIL ~test_read_2da _NOW read %empty_table% rows when 0 were expected~
+  END
+  PATCH_IF empty_table_total_columns != 0 BEGIN
+    PATCH_FAIL ~test_read_2da _NOW read %empty_table_total_columns% total columns when 0 were expected~
+  END
   LPF test_read_2da_entries_now#oob END
 END
 
@@ -67,6 +74,37 @@ DEFINE_PATCH_FUNCTION test_read_2da_entries_now#basic
     expected = "2DA"
 BEGIN
   READ_2DA_ENTRIES_NOW table rcols
+  PATCH_IF rcols = 2 BEGIN
+    PATCH_IF table_total_columns != 5 BEGIN
+      PATCH_FAIL ~test_read_2da _NOW read %table_total_columns% total columns when 5 was expected~
+    END
+    PATCH_IF table_columns_row_0 != 2 BEGIN
+      PATCH_FAIL ~test_read_2da _NOW read %table_columns_row_0% columns for row 0 when 2 were expected~
+    END
+    PATCH_IF table_columns_row_1 != 4 BEGIN
+      PATCH_FAIL ~test_read_2da _NOW read %table_columns_row_1% columns for row 1 when 4 were expected~
+    END
+    PATCH_IF table_columns_row_2 != 5 BEGIN
+      PATCH_FAIL ~test_read_2da _NOW read %table_columns_row_2% columns for row 2 when 5 were expected~
+    END
+    PATCH_IF table_columns_row_3 != 5 BEGIN
+      PATCH_FAIL ~test_read_2da _NOW read %table_columns_row_3% columns for row 3 when 5 were expected~
+    END
+    PATCH_IF table_columns_row_4 != 5 BEGIN
+      PATCH_FAIL ~test_read_2da _NOW read %table_columns_row_4% columns for row 4 when 5 were expected~
+    END
+  END
+  PATCH_IF rcols = 5 BEGIN
+    PATCH_IF table != 3 BEGIN
+      PATCH_FAIL ~test_read_2da _NOW read %table% rows when 3 were expected~
+    END
+    PATCH_IF table_columns_row_0 != 5 BEGIN
+      PATCH_FAIL ~test_read_2da _NOW read %table_columns_row_0% columns for filtered row 0 when 5 were expected~
+    END
+    PATCH_IF table_columns_row_2 != 5 BEGIN
+      PATCH_FAIL ~test_read_2da _NOW read %table_columns_row_2% columns for filtered row 2 when 5 were expected~
+    END
+  END
   READ_2DA_ENTRY_FORMER table row col value
   PATCH_IF "%value%" STR_CMP "%expected%" BEGIN
     PATCH_FAIL ~test_read_2da _FORMER read %value% when %expected% was expected~

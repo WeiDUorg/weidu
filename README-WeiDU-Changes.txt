@@ -1,4 +1,6 @@
 Version 252:
+  * READ_2DA_ENTRIES_NOW sets variables for the maximum and per-row
+    column counts.
   * *_BASH_FOR processes matching files in case-insensitive ASCIIbetical
     order by full file path.
 
