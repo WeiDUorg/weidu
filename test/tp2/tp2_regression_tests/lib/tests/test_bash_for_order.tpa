@@ -1,0 +1,30 @@
+DEFINE_ACTION_FUNCTION run
+  RET
+    success
+    message
+BEGIN
+  OUTER_SPRINT message "test_bash_for_order"
+  PRINT "%message%"
+  ACTION_TRY
+    LAF test_bash_for_order END
+    OUTER_SET success = 1
+  WITH
+    DEFAULT
+      OUTER_SET success = 0
+      OUTER_SPRINT message "tests failed in test_bash_for_order: %ERROR_MESSAGE%"
+  END
+END
+
+DEFINE_ACTION_FUNCTION test_bash_for_order BEGIN
+  OUTER_SPRINT order ""
+  ACTION_BASH_FOR
+    ~%MOD_FOLDER%/resources/bash_for_order/bbb~ ~.+\.txt$~
+    ~%MOD_FOLDER%/resources/bash_for_order/aaa~ ~.+\.txt$~
+  BEGIN
+    OUTER_SPRINT order "%order%%BASH_FOR_FILE%|"
+  END
+  ACTION_IF "%order%" STR_EQ "ZZZ.TXT|CCC.TXT|" BEGIN
+  END ELSE BEGIN
+    FAIL "test_bash_for_order got %order% but expected ZZZ.TXT|CCC.TXT|"
+  END
+END

@@ -3918,7 +3918,8 @@ or & \DEFINE{OUTER_FOR} \t{(} \ttref{patch} \Slist \t{;}
   it's considered an action. Note that the predicate \ttref{value} cannot be empty.  \\
 or & \DEFINE{ACTION_BASH_FOR} \ttref{directory-file-regexp} \t{BEGIN} \ttref{TP2 Action} \Slist \t{END} &
   for all files that match \ttref{directory-file-regexp}, sets a bunch of variables
-  and executes the actions for each file found. Assuming the file being copied
+  and executes the actions for each file found, in case-insensitive ASCII alphabetical
+  order by full file path. Assuming the file being copied
   is somedir/yourfile.cre, the following variables will be set:
 \begin{verbatim}
 "%BASH_FOR_DIRECTORY%" = "somedir"
